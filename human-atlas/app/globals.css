@@ -86,4 +86,8 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 @media(max-width:767px){body:has(.detail-sheet) .view-controls{visibility:hidden}}
 
 @media(max-height:600px) and (orientation:landscape){body:has(.detail-sheet) .bottom-dock{left:12px;right:324px;width:auto;transform:none;max-width:none;margin:0}}
-.panel-ad{border-top:1px solid #18253612;padding:8px 0 10px;min-height:0;flex-shrink:0;overflow:hidden}
+/* Fixed 100px box so the ad can never squeeze the systems list; hidden if AdSense has no ad to show. */
+.panel-ad{flex:0 0 auto;overflow:hidden;border-top:1px solid #18253612;padding:8px 0 10px}
+.panel-ad .adsbygoogle{display:block;width:100%;height:100px}
+.panel-ad:has(ins[data-ad-status="unfilled"]){display:none}
+.system-list{flex:1 1 auto;min-height:120px}
